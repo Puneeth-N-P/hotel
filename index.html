@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Billing System</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            background-image: url(./madara2.jpeg);
+            background-size: cover;
+            color: navajowhite;
+        }
+        pre{
+            width: 300px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: blue;
+            border-radius: 10px;
+            border: 15px solid goldenrod;
+            box-shadow: 0 20px 20px;
+            text-align: left;
+        }
+        .card{
+            width: 300px;
+            margin: 20px auto;
+            padding: 30px;
+            color:whitesmoke;
+            background-color: green;
+            border-radius: 10px;
+            border: 15px solid gold;
+            box-shadow: 0 20px 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Hotel Billing System</h2>
+
+        <label>
+            Room type:
+            <select id="roomtype">
+                <option value="single">Single (Rs.1100 per night)</option>
+                <option value="double">Double (Rs.2200 per night)</option>
+                <option value="triple">Suite (Rs.3300 per night)</option>
+                <option value="family">Family (Rs.5000 per night)</option>
+            </select>
+        </label><br><br>
+
+        <label>Number of nights:
+            <input id="nights" type="number" value="1" min="1">
+        </label><br><br>
+
+        <label><input type="checkbox" id="breakfast"> Breakfast (Rs.300 per day)</label><br>
+        <label><input type="checkbox" id="airport"> Airport Pickup (Rs.1500)</label><br>
+        <label><input type="checkbox" id="laundry"> Laundry (Rs.500)</label><br>
+        <label><input type="checkbox" id="lunch"> Lunch (Rs.500 per day)</label><br><br>
+        <label><input type="checkbox" id="dinner"> Dinner (Rs.700 per day)</label><br><br>
+
+        <button id="calculate">Calculate Bill</button>
+    </div>
+
+    <h3>TOTAL AMOUNT</h3>
+    <pre id="TOTAL_AMOUNT"></pre>
+
+<script>
+    const roomtype = document.getElementById('roomtype');
+    const nights = document.getElementById('nights');
+    const breakfast = document.getElementById('breakfast');
+    const airport = document.getElementById('airport');
+    const laundry = document.getElementById('laundry');
+    const lunch = document.getElementById('lunch');
+    const dinner = document.getElementById('dinner');
+    const calculate = document.getElementById('calculate');
+    const TOTAL_AMOUNT = document.getElementById('TOTAL_AMOUNT');
+
+    // room prices
+    const roomprices = {
+        single: 1100,
+        double: 2200,
+        triple: 3300,
+        family: 5000
+    };
+
+    calculate.addEventListener('click', function () {
+        const n = Number(nights.value);
+
+        if (isNaN(n) || n < 1) {
+            TOTAL_AMOUNT.textContent = "Sorry! Nights must be >= 1.";
+            return;
+        }
+
+        const selectedRoom = roomtype.value;
+        const roomRate = roomprices[selectedRoom];
+        const roomcost = roomRate * n;
+
+        const breakfastcost = breakfast.checked ? 300 * n : 0;
+        const airportcost = airport.checked ? 1500 : 0;
+        const laundrycost = laundry.checked ? 500 : 0;
+        const lunchcost = lunch.checked ? 500 * n : 0;
+        const dinnercost = dinner.checked ? 700 * n : 0;
+
+        const subtotal = roomcost + breakfastcost + airportcost + laundrycost + lunchcost;
+        const tax = Math.round(subtotal * 0.20);
+        const grandtotal = subtotal + tax;
+
+        // using template strings correctly
+        const txt = `
+Room Type: ${selectedRoom} @ Rs.${roomRate}/night
+Nights: ${n}
+Room Cost: Rs.${roomcost}
+
+Breakfast: Rs.${breakfastcost}
+Airport Pickup: Rs.${airportcost}
+Laundry: Rs.${laundrycost}
+Lunch: Rs.${lunchcost}
+
+Subtotal: Rs.${subtotal}
+Tax (20%): Rs.${tax}
+Grand Total: Rs.${grandtotal}
+        `;
+
+        TOTAL_AMOUNT.textContent = txt;
+    });
+</script>
+
+</body>
+</html>
